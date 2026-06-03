@@ -1,0 +1,176 @@
+<svg viewBox="0 0 1000 1300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Inter:wght@400;700&amp;display=swap');
+      
+      .title-text { font-family: 'Orbitron', sans-serif; font-weight: 700; }
+      .sub-text { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 8px; }
+      
+      /* Flowing data animation */
+      .data-flow {
+        stroke-dasharray: 10, 15;
+        animation: flow 1.5s linear infinite;
+      }
+      @keyframes flow {
+        to { stroke-dashoffset: -25; }
+      }
+    </style>
+
+    <filter id="neonGlowPink" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neonGlowGreen" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="beetBody" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff4081" />
+      <stop offset="50%" stop-color="#d81b60" />
+      <stop offset="90%" stop-color="#880e4f" />
+      <stop offset="100%" stop-color="#4a148c" />
+    </radialGradient>
+
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#69f0ae" />
+      <stop offset="50%" stop-color="#2e7d32" />
+      <stop offset="100%" stop-color="#1b5e20" />
+    </linearGradient>
+
+    <linearGradient id="dbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#311b92" />
+      <stop offset="50%" stop-color="#4a148c" />
+      <stop offset="100%" stop-color="#12005e" />
+    </linearGradient>
+
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e040fb" />
+      <stop offset="50%" stop-color="#ff4081" />
+      <stop offset="100%" stop-color="#e040fb" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="1300" fill="#0d0d12" rx="40" />
+
+  <g transform="translate(500, 150)">
+
+    <g stroke="#1e2a38" stroke-width="4" fill="none">
+      <path d="M-300 450 L-150 450 L-50 550" />
+      <path d="M300 450 L150 450 L50 550" />
+      <path d="M-250 350 L-100 350 L0 450" />
+      <path d="M250 350 L100 350 L0 450" />
+      <circle cx="-300" cy="450" r="4" fill="#1e2a38"/>
+      <circle cx="300" cy="450" r="4" fill="#1e2a38"/>
+    </g>
+
+    <g transform="translate(0, -40)" opacity="0.8">
+      <circle cx="0" cy="80" r="100" fill="none" stroke="#69f0ae" stroke-width="2" stroke-dasharray="4 8" filter="url(#neonGlowGreen)" opacity="0.5"/>
+      <path d="M-120 80 L120 80 M0 -40 L0 200" stroke="#69f0ae" stroke-width="1" opacity="0.5"/>
+      <circle cx="-70" cy="40" r="4" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+      <circle cx="80" cy="110" r="3" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+    </g>
+
+    <path d="M0 450 C-100 300 -200 200 -180 100 C-120 80 -50 200 0 450" fill="url(#leafGrad)" />
+    <path d="M0 450 C100 300 200 200 180 100 C120 80 50 200 0 450" fill="url(#leafGrad)" />
+    <path d="M0 450 C-50 250 -80 100 0 0 C80 100 50 250 0 450" fill="url(#leafGrad)" />
+    
+    <g stroke="#69f0ae" stroke-width="3" fill="none" opacity="0.6">
+      <path d="M0 450 Q-30 250 0 20" />
+      <path d="M-15 250 Q-40 200 -60 150" />
+      <path d="M15 250 Q40 200 60 150" />
+      <path d="M0 450 Q-80 300 -170 110" />
+      <path d="M0 450 Q80 300 170 110" />
+    </g>
+
+    <path d="M0 720 C220 720 250 420 0 420 C-250 420 -220 720 0 720 Z" fill="#000" opacity="0.4" transform="translate(0, 15)"/>
+    
+    <path d="M0 780 C150 650 230 550 200 450 C150 350 -150 350 -200 450 C-230 550 -150 650 0 780 Z" fill="url(#beetBody)" />
+
+    <g transform="translate(0, 520)" filter="url(#neonGlowPink)">
+      <circle cx="0" cy="0" r="110" fill="none" stroke="#ff4081" stroke-width="4" opacity="0.8"/>
+      <circle cx="0" cy="0" r="75" fill="none" stroke="#ff4081" stroke-width="6" stroke-dasharray="25 15"/>
+      <circle cx="0" cy="0" r="40" fill="none" stroke="#ff80ab" stroke-width="4"/>
+      <circle cx="0" cy="0" r="10" fill="#fff"/>
+      <path d="M-130 0 L130 0 M0 -130 L0 130" stroke="#ff4081" stroke-width="3" opacity="0.7"/>
+    </g>
+
+    <path d="M0 780 L0 900" stroke="#e040fb" stroke-width="6" fill="none" filter="url(#neonGlowPink)" class="data-flow"/>
+    
+    <g fill="none" stroke-width="4" filter="url(#neonGlowPink)">
+      <path d="M-20 760 Q-100 800 -200 880" stroke="#ff4081" class="data-flow"/>
+      <path d="M-40 730 Q-150 780 -250 850" stroke="#e040fb" class="data-flow"/>
+      
+      <path d="M20 760 Q100 800 200 880" stroke="#ff4081" class="data-flow"/>
+      <path d="M40 730 Q150 780 250 850" stroke="#e040fb" class="data-flow"/>
+    </g>
+
+    <g transform="translate(0, 800)">
+      
+      <g transform="translate(-225, 40)">
+        <ellipse cx="0" cy="80" rx="50" ry="20" fill="#000" opacity="0.6"/> <path d="M-50 40 L-50 60 C-50 75 50 75 50 60 L50 40 Z" fill="url(#dbGrad)" stroke="#6a1b9a" stroke-width="2"/>
+        <ellipse cx="0" cy="40" rx="50" ry="15" fill="#311b92" stroke="#8e24aa" stroke-width="2"/>
+        
+        <path d="M-50 15 L-50 35 C-50 50 50 50 50 35 L50 15 Z" fill="url(#dbGrad)" stroke="#6a1b9a" stroke-width="2"/>
+        <ellipse cx="0" cy="15" rx="50" ry="15" fill="#311b92" stroke="#8e24aa" stroke-width="2"/>
+        
+        <path d="M-50 -10 L-50 10 C-50 25 50 25 50 10 L50 -10 Z" fill="url(#dbGrad)" stroke="#6a1b9a" stroke-width="2"/>
+        <ellipse cx="0" cy="-10" rx="50" ry="15" fill="#4a148c" stroke="#e040fb" stroke-width="2"/>
+        
+        <circle cx="-30" cy="0" r="3" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+        <circle cx="-30" cy="25" r="3" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+        <circle cx="-30" cy="50" r="3" fill="#ff1744" filter="url(#neonGlowPink)"/>
+      </g>
+
+      <g transform="translate(0, 90)">
+        <ellipse cx="0" cy="60" rx="50" ry="20" fill="#000" opacity="0.6"/>
+        <path d="M-50 20 L-50 40 C-50 55 50 55 50 40 L50 20 Z" fill="url(#dbGrad)" stroke="#6a1b9a" stroke-width="2"/>
+        <ellipse cx="0" cy="20" rx="50" ry="15" fill="#311b92" stroke="#8e24aa" stroke-width="2"/>
+        
+        <path d="M-50 -5 L-50 15 C-50 30 50 30 50 15 L50 -5 Z" fill="url(#dbGrad)" stroke="#6a1b9a" stroke-width="2"/>
+        <ellipse cx="0" cy="-5" rx="50" ry="15" fill="#4a148c" stroke="#e040fb" stroke-width="2"/>
+        
+        <circle cx="-30" cy="5" r="3" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+        <circle cx="-30" cy="30" r="3" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+      </g>
+
+      <g transform="translate(225, 40)">
+        <ellipse cx="0" cy="80" rx="50" ry="20" fill="#000" opacity="0.6"/>
+        <path d="M-50 40 L-50 60 C-50 75 50 75 50 60 L50 40 Z" fill="url(#dbGrad)" stroke="#6a1b9a" stroke-width="2"/>
+        <ellipse cx="0" cy="40" rx="50" ry="15" fill="#311b92" stroke="#8e24aa" stroke-width="2"/>
+        
+        <path d="M-50 15 L-50 35 C-50 50 50 50 50 35 L50 15 Z" fill="url(#dbGrad)" stroke="#6a1b9a" stroke-width="2"/>
+        <ellipse cx="0" cy="15" rx="50" ry="15" fill="#311b92" stroke="#8e24aa" stroke-width="2"/>
+        
+        <path d="M-50 -10 L-50 10 C-50 25 50 25 50 10 L50 -10 Z" fill="url(#dbGrad)" stroke="#6a1b9a" stroke-width="2"/>
+        <ellipse cx="0" cy="-10" rx="50" ry="15" fill="#4a148c" stroke="#e040fb" stroke-width="2"/>
+        
+        <circle cx="-30" cy="0" r="3" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+        <circle cx="-30" cy="25" r="3" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+        <circle cx="-30" cy="50" r="3" fill="#69f0ae" filter="url(#neonGlowGreen)"/>
+      </g>
+    </g>
+
+  </g>
+  
+  <g transform="translate(500, 1150)">
+    <text x="0" y="0" text-anchor="middle" class="title-text" font-size="82" fill="url(#textGrad)" filter="url(#neonGlowPink)">
+      BEET SQL
+    </text>
+    <text x="0" y="0" text-anchor="middle" class="title-text" font-size="82" fill="#fff">
+      BEET SQL
+    </text>
+    
+    <text x="0" y="60" text-anchor="middle" class="sub-text" font-size="32" fill="#90a4ae">
+      DATA TOOLS
+    </text>
+  </g>
+
+</svg>

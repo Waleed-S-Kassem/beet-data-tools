@@ -1,0 +1,189 @@
+{
+  "name": "beet-mssql-data-tools",
+  "displayName": "Beet MSSQL Data Tools",
+  "description": "Execute SQL queries against a MS SQL Server including a Service Principal authentication",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "repository": {
+    "url": "https://github.com/Waleed-S-Kassem/beet-data-tools"
+  },
+  "publisher": "WalidKassem",
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "universalSql.execute",
+        "title": "Universal SQL: Execute Query",
+        "icon": "$(play)"
+      },
+      {
+        "command": "universalSql.cancel",
+        "title": "Universal SQL: Cancel Execution",
+        "icon": "$(stop-circle)"
+      },
+      {
+        "command": "beet-data-sql.refreshSchema",
+        "title": "Refresh Schema",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "beet-data-sql.switchProfile",
+        "title": "Switch Profile",
+        "icon": "$(server)"
+      },
+      {
+        "command": "beet-data-sql.history.inject",
+        "title": "Inject SQL"
+      },
+      {
+        "command": "beet-data-sql.history.delete",
+        "title": "Delete History Item",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "beet-data-sql.history.clearAll",
+        "title": "Clear All History",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "beet-data-sql.switchDatabase",
+        "title": "Switch Database",
+        "icon": "$(database)"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "beet-data-sql.editorTitleMenu",
+        "label": "Beet SQL Actions",
+        "icon": "$(database)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "submenu": "beet-data-sql.editorTitleMenu",
+          "when": "resourceLangId == sql",
+          "group": "navigation@1"
+        }
+      ],
+      "beet-data-sql.editorTitleMenu": [
+        {
+          "command": "universalSql.execute",
+          "group": "1_run@1"
+        },
+        {
+          "command": "universalSql.cancel",
+          "group": "1_run@2"
+        },
+        {
+          "command": "beet-data-sql.switchProfile",
+          "group": "2_profile@1"
+        },
+        {
+          "command": "beet-data-sql.switchDatabase",
+          "group": "2_profile@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "beet-data-sql.refreshSchema",
+          "when": "view == beet-data-sql.schemaExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "beet-data-sql.history.clearAll",
+          "when": "view == beet-data-sql.historyExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "beet-data-sql.history.delete",
+          "when": "view == beet-data-sql.historyExplorer && viewItem == historyItem",
+          "group": "inline"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "universalSql.execute",
+        "key": "f5",
+        "when": "editorLangId == 'sql' && editorTextFocus"
+      },
+      {
+        "command": "universalSql.cancel",
+        "key": "shift+f5",
+        "when": "editorLangId == 'sql' && editorTextFocus"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "beet-data-sql-container",
+          "title": "Beet Data Tools",
+          "icon": "media/icon.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "beet-data-sql-panel",
+          "title": "Beet SQL Results",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "beet-data-sql-container": [
+        {
+          "id": "beet-data-sql.configView",
+          "name": "Connection Configuration",
+          "type": "webview"
+        },
+        {
+          "id": "beet-data-sql.schemaExplorer",
+          "name": "Schema Explorer",
+          "type": "tree"
+        },
+        {
+          "id": "beet-data-sql.historyExplorer",
+          "name": "Query History",
+          "type": "tree"
+        }
+      ],
+      "beet-data-sql-panel": [
+        {
+          "id": "beet-data-sql.resultsView",
+          "name": "SQL Query Results",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/mssql": "^12.3.0",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.4.1",
+    "@typescript-eslint/parser": "^6.4.1",
+    "eslint": "^8.47.0",
+    "typescript": "^5.1.6"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^2.6.4",
+    "@vscode/webview-ui-toolkit": "^1.3.1",
+    "exceljs": "^4.4.0",
+    "mssql": "^10.0.2"
+  }
+}
